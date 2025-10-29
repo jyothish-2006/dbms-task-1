@@ -1,0 +1,117 @@
+Let’s answer Task 1.1 and Task 1.2 clearly and concisely based on your Employee Database scenario.
+
+Task 1.1 – Study of ER Model
+Definition:
+
+An Entity-Relationship (ER) Model is a high-level conceptual data model used to represent data objects (entities) and their relationships in a database system. It helps in designing the logical structure of a database.
+
+Purpose:
+
+To visually represent data and relationships between entities.
+
+To identify entities, attributes, and relationships before database creation.
+
+To ensure data consistency and integrity.
+
+In the Employee Database:
+Entities:
+
+Employee
+
+Department
+
+City (optional if cities have separate data attributes)
+
+Attributes:
+
+Employee
+
+EmpID (Primary Key)
+
+EmpName
+
+Salary
+
+JoiningDate
+
+City
+
+Dept (Foreign Key)
+
+Department
+
+DeptID (Primary Key)
+
+DeptName
+
+City (optional)
+
+CityID (Primary Key)
+
+CityName
+
+Relationships:
+
+Department – Employee
+
+One Department has many Employees
+
+Relationship: 1-to-Many
+
+City – Employee (if modeled separately)
+
+One City can have many Employees
+
+Relationship: 1-to-Many
+
+Keys:
+
+Primary Key: EmpID (for Employee), DeptID (for Department)
+
+Foreign Key: Dept (in Employee) refers to DeptID in Department
+
+Task 1.2 – Draw an ER Diagram
+
+Below is a textual (ASCII-style) representation of the ER Diagram:
+
+        ┌─────────────────────┐
+        │     DEPARTMENT      │
+        ├─────────────────────┤
+        │ DeptID (PK)         │
+        │ DeptName            │
+        └─────────┬───────────┘
+                  │ 1
+                  │
+                  │
+                 M│
+        ┌─────────▼───────────┐
+        │      EMPLOYEE       │
+        ├─────────────────────┤
+        │ EmpID (PK)          │
+        │ EmpName             │
+        │ Salary              │
+        │ JoiningDate         │
+        │ City                │
+        │ Dept (FK)           │
+        └─────────────────────┘
+                  │
+                  │ M
+                  │
+                  │
+                 1│
+        ┌─────────▼───────────┐
+        │        CITY         │
+        ├─────────────────────┤
+        │ CityID (PK)         │
+        │ CityName            │
+        └─────────────────────┘
+
+Summary of the ER Model
+
+Employee works in one Department
+
+Department has many Employees
+
+Employee is located in one City
+
+City may have many Employees
